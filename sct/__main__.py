@@ -2,6 +2,8 @@ import argparse
 import csv
 import hashlib
 import json
+import os
+import stat
 import sys
 from collections import Counter
 from pathlib import Path, PurePosixPath
@@ -17,15 +19,20 @@ def snapshot(root):
     if root.is_symlink() or not root.is_dir():
         raise ValueError('Expected a real directory')
     files = {}
-    for p in sorted(root.rglob('*')):
-        if p.is_symlink():
-            raise ValueError('Symbolic links are not supported')
-        if p.is_file():
-            name = p.relative_to(root).as_posix()
-            if not relative_name(name): raise ValueError('Unsupported file name')
-            files[name] = digest(p)
-        elif not p.is_dir():
-            raise ValueError('Unsupported filesystem entry')
+    def fail(error):
+        raise error
+    for directory, dirs, names in os.walk(root, onerror=fail, followlinks=False):
+        for entry in sorted(dirs + names):
+            p = Path(directory) / entry
+            mode = p.lstat().st_mode
+            if stat.S_ISLNK(mode):
+                raise ValueError('Symbolic links are not supported')
+            if stat.S_ISREG(mode):
+                name = p.relative_to(root).as_posix()
+                if not relative_name(name): raise ValueError('Unsupported file name')
+                files[name] = digest(p)
+            elif not stat.S_ISDIR(mode):
+                raise ValueError('Unsupported filesystem entry')
     return files
 
 
@@ -35,7 +42,7 @@ def compare(expected, actual):
             'changed': sorted(k for k in expected.keys() & actual.keys() if expected[k] != actual[k])}
 
 
-def records(path, key):
+def records(path, key, *, with_header=False):
     with open(path, encoding='utf-8-sig', newline='') as f:
         reader = csv.DictReader(f, strict=True)
         if not reader.fieldnames or key not in reader.fieldnames or any(not x.strip() for x in reader.fieldnames) or len(set(reader.fieldnames)) != len(reader.fieldnames):
@@ -45,11 +52,14 @@ def records(path, key):
             if None in row or None in row.values() or not row[key].strip():
                 raise ValueError('Malformed row or empty key')
             rows.append(row)
-    return rows
+    return (reader.fieldnames, rows) if with_header else rows
 
 
 def record_compare(a, b, key):
-    left, right = records(a,key), records(b,key)
+    left_header, left = records(a,key,with_header=True)
+    right_header, right = records(b,key,with_header=True)
+    if set(left_header) != set(right_header):
+        raise ValueError('CSV headers differ')
     ca, cb = Counter(r[key] for r in left), Counter(r[key] for r in right)
     la, lb = {r[key]:r for r in left}, {r[key]:r for r in right}
     return {'missing': sorted(ca.keys()-cb.keys()), 'unexpected': sorted(cb.keys()-ca.keys()),
