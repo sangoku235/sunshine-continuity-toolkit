@@ -10,5 +10,8 @@
 ## Boundaries
 No independent human security certification is claimed. Trusted stable directories only; hostile filesystem races, forged reports, and resource exhaustion are not addressed. Reports may contain sensitive filenames and identifiers. No commercial source, Canon Library, Light assets or customer data authorized for publication.
 
+## Installed CLI verification
+Hosted installation and documented recovery exercise passed on Python 3.11, 3.12 and 3.13 at commit bcb03815b14b24006bcc433dd8b67ddc287dacb1. Run: https://github.com/sangoku235/sunshine-continuity-toolkit/actions/runs/51193773639. Automated first-use verification is not independent human usability evidence.
+
 ## Remaining release gates
-Verify private vulnerability reporting is enabled, verify installation and first-use documentation, inspect final public file set, and obtain explicit public release authorization. Seek independent review as adoption grows. No external adoption verified.
+Verify private vulnerability reporting is enabled, inspect final public file set, and obtain explicit public release authorization. Seek independent review as adoption grows. No external adoption verified.
