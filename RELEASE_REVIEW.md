@@ -1,2 +1,14 @@
-# Private RC2 review
-Local Python 3.13.5: 14 automated tests passed. Added strict report fields and outcome validation, duplicate JSON rejection, portable relative-path validation, strict CSV parsing and regression tests. No independent review, hosted CI, or external adoption verified. Stable trusted directories only; hostile filesystem races, forged reports, and resource exhaustion are not addressed. Owner approved Apache-2.0 for the standalone toolkit on 2026-12-22. License included. Do not publish until independent security and IP review and release authorization. No commercial source or customer data intentionally included; owner must confirm IP provenance before release.
+# v0.1.0 public beta release review
+
+## Evidence
+- Hosted Python 3.11, 3.12 and 3.13 tests passed on security hardening commit c6d46c2417a22dc88cf5a8afcd848f6088d21daa.
+- CI: https://github.com/sangoku235/sunshine-continuity-toolkit/actions/runs/51193126633
+- AI-assisted review identified CSV schema mismatch and directory scan error handling; fixes and regression tests passed hosted CI.
+- Founder approved Apache-2.0 for the standalone toolkit on 2026-12-22.
+- Founder confirmed IP provenance and approved a limited public beta exception to independent human pre-release review on 2026-12-23.
+
+## Boundaries
+No independent human security certification is claimed. Trusted stable directories only; hostile filesystem races, forged reports, and resource exhaustion are not addressed. Reports may contain sensitive filenames and identifiers. No commercial source, Canon Library, Light assets or customer data authorized for publication.
+
+## Remaining release gates
+Verify private vulnerability reporting is enabled, verify installation and first-use documentation, inspect final public file set, and obtain explicit public release authorization. Seek independent review as adoption grows. No external adoption verified.

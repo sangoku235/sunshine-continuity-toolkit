@@ -1,4 +1,6 @@
 # Sunshine Continuity Toolkit (SCT)
+
+**v0.1.0 public beta candidate.** AI-assisted review and automated compatibility tests completed; no independent human security certification. Not a guarantee of business recovery or evidence authenticity.
 Open infrastructure for technical continuity verification.
 
 Release candidate 0.1.0. Python 3.11+; standard library only at runtime. No account, AI provider, server or telemetry required.
