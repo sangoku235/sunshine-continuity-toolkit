@@ -28,7 +28,7 @@ Technical checks are only one part of continuity. If your organization also need
 Run `python -m unittest discover -s tests -v`. Contributions should use synthetic data only. See CONTRIBUTING.md and SECURITY.md.
 
 ## License status
-Licensed under Apache-2.0; see LICENSE. Copyright 2026 Sunshine Multiverse LLC. This license covers this standalone toolkit only, not separate Canon Library, enterprise platform, commercial architecture or Light Multiverse assets. This candidate remains private pending release review.
+Licensed under Apache-2.0; see LICENSE. Copyright 2026 Sunshine Multiverse LLC. This license covers this standalone toolkit only, not separate Canon Library, enterprise platform, commercial architecture or Light Multiverse assets. The repository is public; the versioned beta release is pending.
 
 ## Understand your result
 A command returns JSON with `passed` and named findings. Exit 0 means the specific check passed; exit 1 means discrepancies need investigation; exit 2 means the check could not be completed. Investigate missing, unexpected, changed or duplicate entries before relying on recovery. Re-run after authorized corrections. Evidence export checks report structure and outcome consistency only; anyone can fabricate a structurally valid report. Never treat it as independent assurance.
