@@ -5,6 +5,15 @@ Open infrastructure for technical continuity verification.
 
 [Download v0.1.0 Public Beta](https://github.com/sangoku235/sunshine-continuity-toolkit/releases/tag/v0.1.0). Python 3.11+; standard library only at runtime. No account, AI provider, server or telemetry required.
 
+## Install from PyPI
+
+The public beta is available through [PyPI](https://pypi.org/project/sunshine-continuity-toolkit/).
+
+```sh
+python -m pip install sunshine-continuity-toolkit==0.1.0b1
+sct --help
+```
+
 ## Install from GitHub
 
 With Python 3.11+ and Git installed:
