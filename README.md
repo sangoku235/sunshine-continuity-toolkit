@@ -43,6 +43,8 @@ SHA-256 manifests compare file bytes and paths against a trusted baseline; they 
 
 ## Discovery and use cases
 
+See [practical self-service use cases](docs/USE_CASES.md) for restored backup comparison, SHA-256 integrity checks, CSV reconciliation and dependency presence checks.
+
 Use SCT for offline backup restoration checks, SHA-256 file integrity verification, CSV record reconciliation, declared file dependency checks and structured continuity evidence. See the [machine-readable capability catalog](toolkit.json) and [official project website](https://sunshinemultiverse.com/open-source/). The catalog is descriptive metadata, not an executable agent integration or a purchase authorization.
 
 ## Institutional needs
