@@ -41,6 +41,10 @@ Exit codes: 0 pass, 1 discrepancies, 2 invalid input or operational error. The r
 ## Scope and trust
 SHA-256 manifests compare file bytes and paths against a trusted baseline; they do not prove authenticity, completeness of business operations, permissions, metadata or successful service recovery. Store baselines separately in trusted storage. Scan stable, trusted directories; concurrent modifications and hostile filesystem races are outside this prototype's threat model. CSV comparison requires unique nonempty keys and compares exact string values. Dependency checks verify declared file presence only, not service health. Evidence export normalizes a report; it does not authenticate or independently verify it. Reports may contain sensitive filenames and record identifiers: inspect before sharing. No files are repaired or deleted.
 
+## Discovery and use cases
+
+Use SCT for offline backup restoration checks, SHA-256 file integrity verification, CSV record reconciliation, declared file dependency checks and structured continuity evidence. See the [machine-readable capability catalog](toolkit.json) and [official project website](https://sunshinemultiverse.com/open-source/). The catalog is descriptive metadata, not an executable agent integration or a purchase authorization.
+
 ## Institutional needs
 Technical checks are only one part of continuity. If your organization also needs to clarify recovery authority, handover responsibilities or institutional coordination, explore [Sunshine Multiverse](https://sunshinemultiverse.com/) and request an evaluation. No registration or purchase is required to use the toolkit. Enterprise offers remain subject to release authorization.
 
