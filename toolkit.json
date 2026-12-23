@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "name": "Sunshine Continuity Toolkit",
+  "publisher": "Sunshine Multiverse LLC",
+  "status": "public_beta",
+  "license": "Apache-2.0",
+  "version": "0.1.0b1",
+  "website": "https://sunshinemultiverse.com/open-source/",
+  "repository": "https://github.com/sangoku235/sunshine-continuity-toolkit",
+  "package": "https://pypi.org/project/sunshine-continuity-toolkit/",
+  "installation": "python -m pip install sunshine-continuity-toolkit==0.1.0b1",
+  "requirements": [
+    "Python 3.11+"
+  ],
+  "runtime_dependencies": [],
+  "capabilities": [
+    {
+      "command": "integrity",
+      "purpose": "Compare files against a trusted baseline"
+    },
+    {
+      "command": "recovery",
+      "purpose": "Compare restored files against a trusted baseline"
+    },
+    {
+      "command": "records",
+      "purpose": "Compare CSV records by unique key"
+    },
+    {
+      "command": "dependencies",
+      "purpose": "Check declared file presence"
+    },
+    {
+      "command": "evidence",
+      "purpose": "Validate and normalize structured reports"
+    }
+  ],
+  "limitations": [
+    "Not independent assurance",
+    "Does not authenticate evidence",
+    "Trusted stable directories only",
+    "Does not verify full business recovery"
+  ],
+  "registration_required": false,
+  "telemetry": false,
+  "commercial": {
+    "website": "https://sunshinemultiverse.com/",
+    "evaluation_only": true,
+    "human_review_required": true,
+    "purchase_allowed": false,
+    "allowed_agent_actions": [
+      "compare_offers",
+      "draft_evaluation_request"
+    ],
+    "unavailable": [
+      "place_order",
+      "sign_contract",
+      "submit_payment",
+      "activate_access"
+    ]
+  }
+}
