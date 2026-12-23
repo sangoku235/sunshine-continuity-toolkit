@@ -1,9 +1,20 @@
 # Sunshine Continuity Toolkit (SCT)
 
-**v0.1.0 public beta candidate.** AI-assisted review and automated compatibility tests completed; no independent human security certification. Not a guarantee of business recovery or evidence authenticity.
+**v0.1.0 public beta.** AI-assisted review and automated compatibility tests completed; no independent human security certification. Not a guarantee of business recovery or evidence authenticity.
 Open infrastructure for technical continuity verification.
 
-Release candidate 0.1.0. Python 3.11+; standard library only at runtime. No account, AI provider, server or telemetry required.
+[Download v0.1.0 Public Beta](https://github.com/sangoku235/sunshine-continuity-toolkit/releases/tag/v0.1.0). Python 3.11+; standard library only at runtime. No account, AI provider, server or telemetry required.
+
+## Install from GitHub
+
+With Python 3.11+ and Git installed:
+
+```sh
+python -m pip install git+https://github.com/sangoku235/sunshine-continuity-toolkit.git@v0.1.0
+sct --help
+```
+
+For the synthetic examples, download and extract the source archive from the release page.
 
 ## Quick start
 From the extracted repository, run `python -m sct --help`. On macOS use `python3` if needed.
@@ -28,7 +39,7 @@ Technical checks are only one part of continuity. If your organization also need
 Run `python -m unittest discover -s tests -v`. Contributions should use synthetic data only. See CONTRIBUTING.md and SECURITY.md.
 
 ## License status
-Licensed under Apache-2.0; see LICENSE. Copyright 2026 Sunshine Multiverse LLC. This license covers this standalone toolkit only, not separate Canon Library, enterprise platform, commercial architecture or Light Multiverse assets. The repository is public; the versioned beta release is pending.
+Licensed under Apache-2.0; see LICENSE. Copyright 2026 Sunshine Multiverse LLC. This license covers this standalone toolkit only, not separate Canon Library, enterprise platform, commercial architecture or Light Multiverse assets. The versioned public beta was published on 2026-12-23.
 
 ## Understand your result
 A command returns JSON with `passed` and named findings. Exit 0 means the specific check passed; exit 1 means discrepancies need investigation; exit 2 means the check could not be completed. Investigate missing, unexpected, changed or duplicate entries before relying on recovery. Re-run after authorized corrections. Evidence export checks report structure and outcome consistency only; anyone can fabricate a structurally valid report. Never treat it as independent assurance.
