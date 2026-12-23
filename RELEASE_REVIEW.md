@@ -14,4 +14,4 @@ No independent human security certification is claimed. Trusted stable directori
 Hosted installation and documented recovery exercise passed on Python 3.11, 3.12 and 3.13 at commit bcb03815b14b24006bcc433dd8b67ddc287dacb1. Run: https://github.com/sangoku235/sunshine-continuity-toolkit/actions/runs/51193773639. Automated first-use verification is not independent human usability evidence.
 
 ## Remaining release gates
-Verify private vulnerability reporting is enabled, inspect final public file set, and obtain explicit public release authorization. Seek independent review as adoption grows. No external adoption verified.
+Repository visibility verified public. Founder confirmed private vulnerability reporting enabled; API verification unavailable. CodeQL setup run 51195721272 completed successfully for Python and Actions; founder screenshot showed zero open code scanning alerts on main on 2026-12-23. Versioned release remains pending. Public file inventory reviewed; full historical secret audit not established. Seek independent review as adoption grows. No external adoption verified.
